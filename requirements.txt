@@ -3,3 +3,5 @@ faker>=24
 pydantic>=2
 pytest>=8
 python-dotenv>=1
+fastapi>=0.110
+uvicorn[standard]>=0.27

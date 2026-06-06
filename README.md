@@ -174,8 +174,15 @@ python -m venv .venv
 
 cp .env.example .env            # then paste your key into ANTHROPIC_API_KEY
 python data/seed.py             # generate data/tickets.db (~300 rows)
-python -m ops_copilot.cli       # start the REPL
+
+python -m ops_copilot.cli       # option A: the terminal REPL
+python -m ops_copilot.web       # option B: web UI at http://127.0.0.1:8000
 ```
+
+Two front-ends, one agent. The CLI and the FastAPI web UI share the exact same
+agent loop, tools, and confirmation gate — the browser is just another caller of
+`commit()`. In the web UI a proposed change renders as an approve/discard card;
+nothing is written until you click **Confirm**.
 
 The Anthropic API is billed separately from a claude.ai subscription — you need
 a key from [console.anthropic.com](https://console.anthropic.com) with a few
@@ -200,6 +207,8 @@ ops-copilot/
     confirm.py              # pending-change store + commit() (the write gate)
     agent.py                # the agent loop (run_turn)
     cli.py                  # REPL entry point
+    web.py                  # FastAPI app — same agent + gate, over HTTP
+    static/index.html       # one-page chat UI with approve/discard gate cards
   evals/
     cases.py                # 10 scenarios + expected tool calls
     test_agent.py           # pytest harness over the live agent + cost report
