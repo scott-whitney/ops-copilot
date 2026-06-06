@@ -1,0 +1,5 @@
+anthropic>=0.40
+faker>=24
+pydantic>=2
+pytest>=8
+python-dotenv>=1

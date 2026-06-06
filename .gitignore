@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/tickets.db
+.venv/
+venv/
+
+# Local machine config and personal planning docs
+.claude/settings.local.json
+Ops_Copilot_Build_Spec.md

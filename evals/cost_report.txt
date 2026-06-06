@@ -1,0 +1,18 @@
+================================================================
+EVAL COST SUMMARY
+================================================================
+query                                    calls    in   out
+How many tickets are stuck?                  2  2665   116
+How many tickets are stuck and haven't       2  2709   148
+Give me a breakdown of tickets by prio       2  2671   229
+Who has the most tickets on their plat       2  2710   221
+Show me everything urgent and unassign       2  6932   803
+List the open high-priority tickets.         2  4128   774
+What are the full details of ticket 7?       2  2694   260
+Mark ticket 42 as done.                      3  4336   245
+Reassign ticket 10 to Dana.                  3  4328   221
+Bump ticket 5 up to urgent priority.         3  4282   185
+----------------------------------------------------------------
+TOTAL                                          37455  3202
+10 queries | $0.1604 total | $0.01604/query avg | ~4065 tokens/query | model claude-sonnet-4-6
+================================================================
